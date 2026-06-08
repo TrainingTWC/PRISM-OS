@@ -1,26 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* ── Obsidian Scale ── */
+  --obsidian-950: #09090B;
+  --obsidian-900: #0C0C0F;
+  --obsidian-800: #141418;
+  --obsidian-700: #1C1C22;
+  --obsidian-600: #27272F;
+  --obsidian-400: #52525E;
+  --obsidian-300: #7A7A88;
+  --obsidian-200: #A1A1AE;
+  --obsidian-100: #E4E4E9;
+  --obsidian-50: #FAFAFA;
+
+  /* ── Theme tokens ── */
+  --bg-primary: #09090B;
+  --bg-secondary: #0C0C0F;
+  --bg-tertiary: #141418;
+  --bg-surface: rgba(20, 20, 24, 0.85);
+  --text-primary: #E4E4E9;
+  --text-secondary: #A1A1AE;
+  --text-tertiary: #7A7A88;
+  --text-muted: #52525E;
+  --border-primary: rgba(39, 39, 47, 0.6);
+  --border-subtle: rgba(39, 39, 47, 0.3);
+  --glass-bg: rgba(20, 20, 24, 0.75);
+  --glass-border: rgba(39, 39, 47, 0.5);
+  --card-bg: rgba(20, 20, 24, 0.4);
+  --card-bg-hover: rgba(28, 28, 34, 0.65);
+  --input-bg: rgba(20, 20, 24, 0.6);
+  --sidebar-bg: rgba(12, 12, 15, 0.95);
+  --sidebar-border: rgba(255, 255, 255, 0.04);
+
+  /* ── Cyan/Teal Scale (PRISM OS Accents) ── */
+  --os-500: #06B6D4;
+  --os-400: #22D3EE;
+  --os-600: #0891B2;
+  --os-950: rgba(6, 182, 212, 0.12);
+
+  /* ── Semantic status colors ── */
+  --success: #10B37D;
+  --warning: #F59E0B;
+  --danger: #EF4444;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: 'Inter', var(--font-geist-sans), sans-serif;
+  --font-mono: 'JetBrains Mono', var(--font-geist-mono), monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Custom Utilities matching design.md ── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+.glass-interactive {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-interactive:hover {
+  background: rgba(28, 28, 34, 0.85);
+  border-color: rgba(6, 182, 212, 0.25);
+  box-shadow:
+    0 0 30px rgba(6, 182, 212, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  transform: translateY(-2px);
+}
+
+/* Fade-in Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 350ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.stagger-1 { animation-delay: 0ms; }
+.stagger-2 { animation-delay: 50ms; }
+.stagger-3 { animation-delay: 100ms; }
+.stagger-4 { animation-delay: 150ms; }
+.stagger-5 { animation-delay: 200ms; }
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--obsidian-600);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--obsidian-400);
 }
